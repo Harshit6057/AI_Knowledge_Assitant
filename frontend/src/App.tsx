@@ -68,6 +68,8 @@ export default function App() {
   }
 
   const handleSelectSession = async (id: string) => {
+    // Clear immediately so ChatWindow resets before history arrives
+    setInitialMessages([])
     setCurrentSessionId(id)
     try {
       const history = await fetchHistory(id)

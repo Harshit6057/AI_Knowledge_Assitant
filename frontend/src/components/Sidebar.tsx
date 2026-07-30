@@ -95,8 +95,8 @@ export default function Sidebar({
                     </span>
                   </div>
                   <button
-                    onClick={() => onDeleteDocument(doc.id)}
-                    className="opacity-0 group-hover:opacity-100 text-gray-600 hover:text-red-400 transition-all"
+                    onClick={(e) => { e.stopPropagation(); onDeleteDocument(doc.id) }}
+                    className="flex-shrink-0 p-1 rounded text-gray-600 hover:text-red-400 hover:bg-red-950 transition-colors mt-0.5"
                     title="Delete document"
                   >
                     <Trash2 className="w-3.5 h-3.5" />

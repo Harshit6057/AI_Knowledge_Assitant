@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "./uploads"
 
     # LLM
-    GEMINI_MODEL: str = "gemini-1.5-flash"
+    GEMINI_MODEL: str = "gemini-2.5-flash-lite-preview-06-17"
     CHUNK_SIZE: int = 1000
     CHUNK_OVERLAP: int = 200
     TOP_K_RESULTS: int = 5

@@ -19,9 +19,12 @@ export default function ChatWindow({ sessionId, onSessionUpdate, initialMessages
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
+  // Sync messages whenever sessionId OR initialMessages change
   useEffect(() => {
     setMessages(initialMessages)
-  }, [sessionId]) // eslint-disable-line react-hooks/exhaustive-deps
+    setInput('')
+    setIsLoading(false)
+  }, [sessionId, initialMessages]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
