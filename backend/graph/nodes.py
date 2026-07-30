@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 def get_llm() -> ChatGoogleGenerativeAI:
     """Instantiate Google Gemini LLM."""
     return ChatGoogleGenerativeAI(
-        model="gemini-2.5-flash",
+        model=settings.GEMINI_MODEL,
         google_api_key=settings.GOOGLE_API_KEY,
         temperature=0.2,
     )

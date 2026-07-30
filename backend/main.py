@@ -1,6 +1,14 @@
 """
 Enterprise AI Knowledge Hub - FastAPI Application Entry Point
 """
+import os
+
+# Must be set before any transformers/sentence-transformers import
+# to prevent TensorFlow import conflicts in Anaconda environments
+os.environ.setdefault("USE_TF", "0")
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
+
 import logging
 import os
 from contextlib import asynccontextmanager

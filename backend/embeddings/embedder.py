@@ -1,9 +1,19 @@
 """
 Embedding generation using SentenceTransformers.
 Singleton pattern to avoid reloading the model on every request.
+
+NOTE: USE_TF=0 must be set before this module is imported to prevent
+TensorFlow import conflicts in Anaconda environments.
 """
 import logging
+import os
 import numpy as np
+
+# Block TensorFlow before sentence_transformers loads
+os.environ.setdefault("USE_TF", "0")
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
+
 from sentence_transformers import SentenceTransformer
 from config import settings
 

@@ -3,7 +3,6 @@ Centralized application configuration using Pydantic Settings.
 """
 from typing import List
 from pydantic_settings import BaseSettings
-from pydantic import field_validator
 
 
 class Settings(BaseSettings):
@@ -17,21 +16,19 @@ class Settings(BaseSettings):
     FAISS_INDEX_PATH: str = "./data/faiss_index"
     UPLOAD_DIR: str = "./uploads"
 
-    # RAG Configuration
+    # LLM
+    GEMINI_MODEL: str = "gemini-1.5-flash"
     CHUNK_SIZE: int = 1000
     CHUNK_OVERLAP: int = 200
     TOP_K_RESULTS: int = 5
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
 
-    # CORS
-    CORS_ORIGINS: List[str] = ["http://localhost:5173", "http://localhost:3000"]
+    # CORS — stored as a plain comma-separated string in .env
+    CORS_ORIGINS_STR: str = "http://localhost:5173,http://localhost:3000"
 
-    @field_validator("CORS_ORIGINS", mode="before")
-    @classmethod
-    def parse_cors(cls, v):
-        if isinstance(v, str):
-            return [origin.strip() for origin in v.split(",")]
-        return v
+    @property
+    def CORS_ORIGINS(self) -> List[str]:
+        return [o.strip() for o in self.CORS_ORIGINS_STR.split(",") if o.strip()]
 
     class Config:
         env_file = ".env"
